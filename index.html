@@ -320,12 +320,56 @@
         </div>
     </div>
 
-    <!-- Ana İçerik -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 safe-bottom">
+    <!-- Garajım / Çoklu Araç Hızlı Geçiş Şeridi -->
+    <div class="bg-white/60 dark:bg-cockpit-900/50 border-b border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                        <i data-lucide="warehouse" class="w-4 h-4 text-sky-500"></i>
+                        Garajım (<span id="garage-count-badge">0</span>)
+                    </span>
+                </div>
+                <div id="garage-strip" class="flex items-center gap-2.5 overflow-x-auto pb-1 sm:pb-0 flex-1">
+                    <!-- JS ile araç kartları doldurulacak -->
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="openVehicleModal()" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold shadow-sm shadow-sky-500/20 transition flex items-center gap-1.5">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span>Yeni Araç</span>
+                    </button>
+                    <button onclick="openGarageModal()" class="px-3 py-1.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                        <span>Garajı Yönet</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        <!-- Araç Profil Kartı (Hero) -->
-        <section id="vehicle-hero" class="rounded-2xl bg-white dark:bg-cockpit-900/80 glass-card border border-slate-200 dark:border-slate-800/80 p-4 sm:p-6 shadow-sm">
-            <!-- JS ile dinamik render edilecek -->
+    <!-- Boş Garaj Ekranı (Tüm araçlar silindiğinde gösterilir) -->
+    <section id="empty-garage-view" class="hidden max-w-2xl mx-auto px-4 py-16 text-center">
+        <div class="rounded-3xl bg-white dark:bg-cockpit-900/80 border border-slate-200 dark:border-slate-800 p-8 sm:p-12 shadow-xl">
+            <div class="w-20 h-20 rounded-2xl bg-sky-500/10 text-sky-500 flex items-center justify-center mx-auto mb-5">
+                <i data-lucide="car-front" class="w-10 h-10"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold mb-2">Garajınız Boş</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-6">
+                Şahsi aracınızın bakım, muayene, trafik sigortası, kasko ve egzoz emisyon tarihlerini takip etmek için ilk aracınızı ekleyin.
+            </p>
+            <button onclick="openVehicleModal()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm shadow-lg shadow-sky-500/25 transition">
+                <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                İlk Aracınızı Ekleyin
+            </button>
+        </div>
+    </section>
+
+    <!-- Ana İçerik -->
+    <main id="main-dashboard" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 safe-bottom">
+
+        <!-- Araç Özet (Hero) Kartı -->
+        <section id="vehicle-hero" class="rounded-3xl bg-white dark:bg-cockpit-900/80 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <!-- JS ile doldurulacak -->
         </section>
 
         <!-- Sekme Navigasyonu -->
@@ -334,15 +378,15 @@
                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
                 <span>Genel Bakış</span>
             </button>
-            <button onclick="switchTab('deadlines')" data-tab="deadlines" class="tab-btn flex-1 min-w-[125px] py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
+            <button onclick="switchTab('deadlines')" data-tab="deadlines" class="tab-btn flex-1 min-w-[110px] py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
                 <i data-lucide="calendar-clock" class="w-4 h-4"></i>
                 <span>Kritik Tarihler</span>
             </button>
-            <button onclick="switchTab('history')" data-tab="history" class="tab-btn flex-1 min-w-[130px] py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
+            <button onclick="switchTab('history')" data-tab="history" class="tab-btn flex-1 min-w-[110px] py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
                 <i data-lucide="wrench" class="w-4 h-4"></i>
                 <span>Bakım Geçmişi</span>
             </button>
-            <button onclick="switchTab('analytics')" data-tab="analytics" class="tab-btn flex-1 min-w-[125px] py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
+            <button onclick="switchTab('analytics')" data-tab="analytics" class="tab-btn flex-1 min-w-[110px] py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
                 <i data-lucide="pie-chart" class="w-4 h-4"></i>
                 <span>Masraf Analizi</span>
             </button>
@@ -350,10 +394,10 @@
 
         <!-- SEKME 1: GENEL BAKIŞ -->
         <section id="tab-overview" class="tab-content space-y-6">
-            <!-- Hızlı Özet Kartları -->
+            <!-- Özet İstatistik Kartları -->
             <div id="overview-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
-            <!-- Yaklaşan Kritik Tarihler Özeti + Son Bakımlar -->
+            <!-- Yaklaşan Kritik Tarihler & Son İşlemler -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div class="lg:col-span-2 space-y-4">
                     <div class="flex items-center justify-between">
@@ -361,7 +405,7 @@
                             <i data-lucide="shield-alert" class="w-5 h-5 text-sky-500"></i>
                             Yaklaşan Kritik Tarihler
                         </h2>
-                        <button onclick="switchTab('deadlines')" class="text-xs font-semibold text-sky-500 hover:text-sky-400">Tümünü Yönet &rarr;</button>
+                        <button onclick="switchTab('deadlines')" class="text-xs font-semibold text-sky-500 hover:text-sky-400 transition">Tümünü Gör &rarr;</button>
                     </div>
                     <div id="overview-deadlines" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
                 </div>
@@ -466,17 +510,43 @@
 
     <!-- ================= MODALLAR ================= -->
 
+    <!-- 0. Garajı Yönet Modalı -->
+    <div id="garage-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-5xl w-full p-5 sm:p-6 shadow-2xl my-auto max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
+                <div>
+                    <h3 class="text-lg font-bold flex items-center gap-2">
+                        <i data-lucide="warehouse" class="w-5 h-5 text-sky-500"></i>
+                        Garaj Yönetimi
+                    </h3>
+                    <p id="garage-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openVehicleModal()" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        Yeni Araç Ekle
+                    </button>
+                    <button onclick="closeModal('garage-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="garage-modal-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 overflow-y-auto pr-1">
+                <!-- JS ile doldurulacak -->
+            </div>
+        </div>
+    </div>
+
     <!-- 1. Araç Ekle / Düzenle Modalı -->
-    <div id="vehicle-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full p-6 shadow-2xl my-auto">
+    <div id="vehicle-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
                 <h3 id="vehicle-modal-title" class="text-lg font-bold">Yeni Araç Ekle</h3>
-                <button onclick="closeModal('vehicle-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <button type="button" onclick="closeModal('vehicle-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <form id="vehicle-form" onsubmit="saveVehicle(event)" class="mt-4 space-y-4">
-                <input type="hidden" id="v-id">
+            <form id="vehicle-form" novalidate onsubmit="saveVehicle(event)" class="mt-4 space-y-4">
                 
                 <!-- Fotoğraf Yükleme -->
                 <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-300 dark:border-slate-700">
@@ -501,14 +571,89 @@
                     </div>
                 </div>
 
+                <!-- Temel Bilgiler -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Plaka *</label>
+                        <input type="text" id="v-plate" placeholder="34 ABC 123" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm font-bold uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Marka *</label>
+                        <input type="text" id="v-brand" placeholder="Örn: Volkswagen, BMW, Toyota" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Model *</label>
+                        <input type="text" id="v-model" placeholder="Örn: Golf 1.5 eTSI" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Model Yılı</label>
+                            <input type="number" id="v-year" min="1950" max="2030" placeholder="2023" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Güncel KM</label>
+                            <input type="number" id="v-km" min="0" placeholder="45000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Yakıt Tipi</label>
+                        <select id="v-fuel" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                            <option value="Benzin">Benzin</option>
+                            <option value="Dizel">Dizel</option>
+                            <option value="Hibrit">Hibrit</option>
+                            <option value="Elektrik">Elektrik</option>
+                            <option value="LPG / Benzin">LPG / Benzin</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Vites Tipi</label>
+                        <select id="v-transmission" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                            <option value="Otomatik">Otomatik</option>
+                            <option value="Manuel">Manuel</option>
+                            <option value="Yarı Otomatik">Yarı Otomatik</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Renk</label>
+                        <input type="text" id="v-color" placeholder="Örn: Yunus Grisi, Beyaz" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Şasi No / VIN (Opsiyonel)</label>
                         <input type="text" id="v-vin" placeholder="WVWZZZ..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Motor No (Opsiyonel)</label>
-                        <input type="text" id="v-engine" placeholder="DFY123456" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm uppercase focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                </div>
+
+                <!-- Hızlı Kritik Tarihler Bölümü -->
+                <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-sky-500 mb-3 flex items-center gap-1.5">
+                        <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                        Kritik Tarihler (Opsiyonel)
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Trafik Sigortası Bitiş</label>
+                            <input type="date" id="v-date-traffic" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Kasko Bitiş</label>
+                            <input type="date" id="v-date-kasko" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">TÜVTÜRK Muayene</label>
+                            <input type="date" id="v-date-inspection" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Egzoz Emisyon</label>
+                            <input type="date" id="v-date-exhaust" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Periyodik Bakım Tarihi</label>
+                            <input type="date" id="v-date-service" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Hedef Bakım KM</label>
+                            <input type="number" id="v-target-km" min="0" placeholder="60000" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        </div>
                     </div>
                 </div>
 
@@ -660,7 +805,7 @@
     </div>
 
     <!-- 5. Özel Onay Modalı (confirm() yerine) -->
-    <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div id="confirm-modal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
         <div class="bg-white dark:bg-cockpit-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
             <div class="w-12 h-12 rounded-full bg-rose-500/15 text-rose-500 flex items-center justify-center mx-auto mb-3">
                 <i data-lucide="alert-triangle" class="w-6 h-6"></i>
@@ -844,6 +989,7 @@
         };
 
         let activeTab = 'overview';
+        let editingVehicleId = null;
         let tempPhotoBase64 = '';
         let categoryChartInstance = null;
         let monthlyChartInstance = null;
@@ -943,10 +1089,12 @@
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (parsed && Array.isArray(parsed.vehicles) && parsed.vehicles.length > 0) {
+                    if (parsed && Array.isArray(parsed.vehicles)) {
                         appState = parsed;
-                        if (!appState.vehicles.find(v => v.id === appState.activeVehicleId)) {
+                        if (appState.vehicles.length > 0 && !appState.vehicles.find(v => v.id === appState.activeVehicleId)) {
                             appState.activeVehicleId = appState.vehicles[0].id;
+                        } else if (appState.vehicles.length === 0) {
+                            appState.activeVehicleId = null;
                         }
                         return;
                     }
@@ -961,12 +1109,15 @@
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                return true;
             } catch (e) {
-                showToast('Depolama alanı dolu olabilir! Fotoğraf boyutunu küçültmeyi deneyin.', 'error');
+                showToast('Depolama alanı dolu! Daha küçük bir fotoğraf deneyin veya eski verileri yedekleyip temizleyin.', 'error');
+                return false;
             }
         }
 
         function getActiveVehicle() {
+            if (!appState.vehicles || appState.vehicles.length === 0) return null;
             return appState.vehicles.find(v => v.id === appState.activeVehicleId) || appState.vehicles[0];
         }
 
@@ -1041,8 +1192,40 @@
         // ==========================================
         // 4. ARAYÜZ RENDER FONKSİYONLARI
         // ==========================================
+        function getVehicleUrgencyDot(v) {
+            let minDays = 9999;
+            DEADLINE_CONFIG.forEach(cfg => {
+                const d = v.deadlines?.[cfg.key]?.date;
+                if (d) {
+                    const days = getDaysRemaining(d);
+                    if (days < minDays) minDays = days;
+                }
+            });
+            if (minDays <= 14) return { color: 'bg-rose-500', title: 'Acil / Gecikmiş İşlem' };
+            if (minDays <= 30) return { color: 'bg-amber-400', title: 'Yaklaşan İşlem' };
+            return { color: 'bg-emerald-500', title: 'Tüm Tarihler Güvende' };
+        }
+
         function renderAll() {
             renderVehicleSelector();
+            renderGarageStrip();
+
+            const hasVehicles = appState.vehicles.length > 0;
+            const mainEl = document.getElementById('main-dashboard');
+            const emptyEl = document.getElementById('empty-garage-view');
+            const alertEl = document.getElementById('alert-banner');
+
+            if (!hasVehicles) {
+                mainEl.classList.add('hidden');
+                alertEl.classList.add('hidden');
+                emptyEl.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            mainEl.classList.remove('hidden');
+
             renderVehicleHero();
             renderAlertBanner();
             renderOverview();
@@ -1055,6 +1238,10 @@
 
         function renderVehicleSelector() {
             const sel = document.getElementById('vehicle-selector');
+            if (appState.vehicles.length === 0) {
+                sel.innerHTML = `<option value="">Garaj Boş</option>`;
+                return;
+            }
             sel.innerHTML = appState.vehicles.map(v => `
                 <option value="${v.id}" ${v.id === appState.activeVehicleId ? 'selected' : ''}>
                     ${v.plate} — ${v.brand} ${v.model}
@@ -1062,9 +1249,116 @@
             `).join('');
         }
 
+        function renderGarageStrip() {
+            const strip = document.getElementById('garage-strip');
+            document.getElementById('garage-count-badge').textContent = appState.vehicles.length;
+
+            if (appState.vehicles.length === 0) {
+                strip.innerHTML = `<span class="text-xs text-slate-400 italic">Henüz araç eklenmedi.</span>`;
+                return;
+            }
+
+            strip.innerHTML = appState.vehicles.map(v => {
+                const isActive = v.id === appState.activeVehicleId;
+                const dot = getVehicleUrgencyDot(v);
+                const thumb = v.photo
+                    ? `<img src="${v.photo}" alt="${v.plate}" class="w-10 h-8 rounded-lg object-cover shrink-0">`
+                    : `<div class="w-10 h-8 rounded-lg bg-slate-200 dark:bg-slate-800 flex items-center justify-center shrink-0 text-slate-400"><i data-lucide="car" class="w-4 h-4"></i></div>`;
+
+                return `
+                    <button onclick="handleVehicleChange('${v.id}')" class="shrink-0 flex items-center gap-2.5 p-1.5 pr-3 rounded-xl border transition text-left ${isActive ? 'bg-sky-500/10 border-sky-500 ring-1 ring-sky-500/30' : 'bg-white dark:bg-cockpit-900/70 border-slate-200 dark:border-slate-800 hover:border-sky-500/40'}">
+                        ${thumb}
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="inline-flex items-center rounded overflow-hidden border border-slate-900 dark:border-slate-400 bg-white text-slate-900 text-[10px] font-extrabold leading-none">
+                                    <span class="bg-[#003399] text-white px-0.5 py-0.5 text-[7px]">TR</span>
+                                    <span class="px-1 py-0.5">${v.plate}</span>
+                                </span>
+                                <span class="w-2 h-2 rounded-full ${dot.color}" title="${dot.title}"></span>
+                            </div>
+                            <div class="text-[11px] font-semibold truncate max-w-[120px] text-slate-600 dark:text-slate-300 mt-0.5">${v.brand} ${v.model}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function openGarageModal() {
+            renderGarageModalGrid();
+            openModal('garage-modal');
+        }
+
+        function renderGarageModalGrid() {
+            const grid = document.getElementById('garage-modal-grid');
+            const sub = document.getElementById('garage-modal-subtitle');
+            const totalGarageSpent = appState.vehicles.reduce((sum, v) =>
+                sum + (v.maintenance || []).reduce((s, m) => s + Number(m.cost || 0), 0), 0);
+
+            sub.textContent = `Toplam ${appState.vehicles.length} araç • Tüm garaj harcaması: ${formatCurrency(totalGarageSpent)}`;
+
+            if (appState.vehicles.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-slate-400">Garajınızda henüz araç bulunmuyor.</div>`;
+                return;
+            }
+
+            grid.innerHTML = appState.vehicles.map(v => {
+                const isActive = v.id === appState.activeVehicleId;
+                const spent = (v.maintenance || []).reduce((s, m) => s + Number(m.cost || 0), 0);
+                let nearestText = 'Tarih girilmedi';
+                let minDays = 9999;
+                DEADLINE_CONFIG.forEach(cfg => {
+                    const d = v.deadlines?.[cfg.key]?.date;
+                    if (d) {
+                        const days = getDaysRemaining(d);
+                        if (days < minDays) {
+                            minDays = days;
+                            nearestText = `${cfg.title} (${days <= 0 ? Math.abs(days) + 'g gecikti' : days + 'g kaldı'})`;
+                        }
+                    }
+                });
+
+                const photoHtml = v.photo
+                    ? `<img src="${v.photo}" class="w-full h-full object-cover">`
+                    : `<div class="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400"><i data-lucide="car" class="w-10 h-10"></i></div>`;
+
+                return `
+                    <div class="rounded-2xl border ${isActive ? 'border-sky-500 ring-1 ring-sky-500/30 bg-sky-500/5' : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30'} overflow-hidden flex flex-col">
+                        <div class="relative h-32 w-full">
+                            ${photoHtml}
+                            ${isActive ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-sky-500 text-white text-[10px] font-bold shadow">Aktif Araç</span>` : ''}
+                            <div class="absolute bottom-2 left-2 inline-flex items-stretch rounded overflow-hidden border border-slate-900 bg-white text-slate-900 shadow text-xs font-extrabold">
+                                <span class="bg-[#003399] text-white px-1 py-0.5 text-[8px] flex items-center">TR</span>
+                                <span class="px-2 py-0.5">${v.plate}</span>
+                            </div>
+                        </div>
+                        <div class="p-3.5 flex-1 flex flex-col justify-between space-y-3">
+                            <div>
+                                <h4 class="font-bold text-sm truncate">${v.brand} ${v.model}</h4>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">${v.year || '-'} • ${formatNumber(v.km)} KM • ${v.fuel}</p>
+                                <div class="mt-2 space-y-1 text-[11px]">
+                                    <div class="flex justify-between"><span class="text-slate-400">En Yakın:</span> <span class="font-semibold ${minDays <= 14 ? 'text-rose-500' : 'text-slate-700 dark:text-slate-200'}">${nearestText}</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-400">Toplam Masraf:</span> <span class="font-bold text-emerald-500">${formatCurrency(spent)}</span></div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-slate-200 dark:border-slate-700/60">
+                                <button onclick="handleVehicleChange('${v.id}'); closeModal('garage-modal');" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold transition ${isActive ? 'bg-sky-500/20 text-sky-500' : 'bg-sky-500 hover:bg-sky-600 text-white'}">
+                                    ${isActive ? 'Seçili' : 'Seç (Aktif)'}
+                                </button>
+                                <button onclick="closeModal('garage-modal'); openVehicleModal('${v.id}');" class="py-1.5 px-2 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-[11px] font-semibold transition">Düzenle</button>
+                                <button onclick="handleVehicleChange('${v.id}'); closeModal('garage-modal'); ${v.photo ? `openPhotoEditor('${v.photo}', 'hero')` : `document.getElementById('hero-photo-input').click()`};" class="py-1.5 px-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold transition">Fotoğraf</button>
+                                <button onclick="confirmDeleteVehicleById('${v.id}')" class="py-1.5 px-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 text-[11px] font-semibold transition">Sil</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
         function renderVehicleHero() {
             const v = getActiveVehicle();
             const hero = document.getElementById('vehicle-hero');
+            if (!v || !hero) return;
 
             const photoHtml = v.photo
                 ? `<img src="${v.photo}" alt="${v.brand} ${v.model}" class="w-full h-full object-cover">`
@@ -1532,6 +1826,7 @@
         // 6. ARAÇ CRUD & FOTOĞRAF SIKIŞTIRMA
         // ==========================================
         function handleVehicleChange(id) {
+            if (!id) return;
             appState.activeVehicleId = id;
             saveState();
             renderAll();
@@ -1540,36 +1835,40 @@
         function openVehicleModal(editId = null) {
             const form = document.getElementById('vehicle-form');
             form.reset();
+            editingVehicleId = editId || null;
             tempPhotoBase64 = '';
 
             const deleteBtn = document.getElementById('btn-delete-vehicle');
             const title = document.getElementById('vehicle-modal-title');
 
-            if (editId) {
-                const v = appState.vehicles.find(x => x.id === editId);
+            if (editingVehicleId) {
+                const v = appState.vehicles.find(x => x.id === editingVehicleId);
                 if (!v) return;
                 title.textContent = 'Araç Bilgilerini Düzenle';
-                document.getElementById('v-id').value = v.id;
-                document.getElementById('v-plate').value = v.plate;
-                document.getElementById('v-brand').value = v.brand;
-                document.getElementById('v-model').value = v.model;
-                document.getElementById('v-year').value = v.year;
-                document.getElementById('v-km').value = v.km;
-                document.getElementById('v-fuel').value = v.fuel;
-                document.getElementById('v-transmission').value = v.transmission;
+                document.getElementById('v-plate').value = v.plate || '';
+                document.getElementById('v-brand').value = v.brand || '';
+                document.getElementById('v-model').value = v.model || '';
+                document.getElementById('v-year').value = v.year || '';
+                document.getElementById('v-km').value = v.km ?? '';
+                document.getElementById('v-fuel').value = v.fuel || 'Benzin';
+                document.getElementById('v-transmission').value = v.transmission || 'Otomatik';
                 document.getElementById('v-color').value = v.color || '';
                 document.getElementById('v-vin').value = v.vin || '';
-                document.getElementById('v-engine').value = v.engine || '';
-                tempPhotoBase64 = v.photo || '';
 
-                if (appState.vehicles.length > 1) {
-                    deleteBtn.classList.remove('hidden');
-                } else {
-                    deleteBtn.classList.add('hidden');
-                }
+                // Kritik tarihleri forma doldur
+                document.getElementById('v-date-traffic').value = v.deadlines?.traffic?.date || '';
+                document.getElementById('v-date-kasko').value = v.deadlines?.kasko?.date || '';
+                document.getElementById('v-date-inspection').value = v.deadlines?.inspection?.date || '';
+                document.getElementById('v-date-exhaust').value = v.deadlines?.exhaust?.date || '';
+                document.getElementById('v-date-service').value = v.deadlines?.service?.date || '';
+                document.getElementById('v-target-km').value = v.deadlines?.service?.targetKm || '';
+
+                tempPhotoBase64 = v.photo || '';
+                deleteBtn.classList.remove('hidden');
             } else {
                 title.textContent = 'Yeni Araç Ekle';
-                document.getElementById('v-id').value = '';
+                document.getElementById('v-year').value = new Date().getFullYear();
+                document.getElementById('v-km').value = 0;
                 deleteBtn.classList.add('hidden');
             }
 
@@ -1617,53 +1916,119 @@
 
         function saveVehicle(e) {
             e.preventDefault();
-            const id = document.getElementById('v-id').value;
-            const payload = {
-                plate: document.getElementById('v-plate').value.trim().toUpperCase(),
-                brand: document.getElementById('v-brand').value.trim(),
-                model: document.getElementById('v-model').value.trim(),
-                year: Number(document.getElementById('v-year').value),
-                km: Number(document.getElementById('v-km').value),
+            const plate = document.getElementById('v-plate').value.trim().toUpperCase();
+            const brand = document.getElementById('v-brand').value.trim();
+            const model = document.getElementById('v-model').value.trim();
+
+            if (!plate) {
+                showToast('Lütfen araç plakasını girin.', 'error');
+                document.getElementById('v-plate').focus();
+                return;
+            }
+            if (!brand) {
+                showToast('Lütfen araç markasını girin.', 'error');
+                document.getElementById('v-brand').focus();
+                return;
+            }
+            if (!model) {
+                showToast('Lütfen araç modelini girin.', 'error');
+                document.getElementById('v-model').focus();
+                return;
+            }
+
+            const kmVal = Number(document.getElementById('v-km').value || 0);
+            const yearVal = Number(document.getElementById('v-year').value || new Date().getFullYear());
+            const dTraffic = document.getElementById('v-date-traffic').value;
+            const dKasko = document.getElementById('v-date-kasko').value;
+            const dInspection = document.getElementById('v-date-inspection').value;
+            const dExhaust = document.getElementById('v-date-exhaust').value;
+            const dService = document.getElementById('v-date-service').value;
+            const targetKm = Number(document.getElementById('v-target-km').value || 0);
+
+            const basePayload = {
+                plate,
+                brand,
+                model,
+                year: yearVal,
+                km: kmVal,
                 fuel: document.getElementById('v-fuel').value,
                 transmission: document.getElementById('v-transmission').value,
                 color: document.getElementById('v-color').value.trim(),
                 vin: document.getElementById('v-vin').value.trim().toUpperCase(),
-                engine: document.getElementById('v-engine').value.trim().toUpperCase(),
                 photo: tempPhotoBase64
             };
 
-            if (id) {
-                const idx = appState.vehicles.findIndex(v => v.id === id);
+            if (editingVehicleId) {
+                const idx = appState.vehicles.findIndex(v => v.id === editingVehicleId);
                 if (idx !== -1) {
-                    appState.vehicles[idx] = { ...appState.vehicles[idx], ...payload };
-                    showToast('Araç bilgileri güncellendi.', 'success');
+                    const existing = appState.vehicles[idx];
+                    const updatedDeadlines = {
+                        traffic: { ...(existing.deadlines?.traffic || {}), date: dTraffic },
+                        kasko: { ...(existing.deadlines?.kasko || {}), date: dKasko },
+                        inspection: { ...(existing.deadlines?.inspection || {}), date: dInspection },
+                        exhaust: { ...(existing.deadlines?.exhaust || {}), date: dExhaust },
+                        service: {
+                            ...(existing.deadlines?.service || {}),
+                            date: dService,
+                            targetKm: targetKm || existing.deadlines?.service?.targetKm || 0
+                        }
+                    };
+                    // Mevcut bakım geçmişi (maintenance) kesinlikle korunur
+                    appState.vehicles[idx] = {
+                        ...existing,
+                        ...basePayload,
+                        deadlines: updatedDeadlines,
+                        maintenance: existing.maintenance || []
+                    };
+                    if (saveState()) {
+                        showToast('Araç bilgileri başarıyla güncellendi.', 'success');
+                    }
                 }
             } else {
                 const newId = 'veh_' + Date.now();
                 appState.vehicles.push({
                     id: newId,
-                    ...payload,
-                    deadlines: { traffic: {}, kasko: {}, inspection: {}, exhaust: {}, service: {} },
+                    ...basePayload,
+                    deadlines: {
+                        traffic: { date: dTraffic },
+                        kasko: { date: dKasko },
+                        inspection: { date: dInspection },
+                        exhaust: { date: dExhaust },
+                        service: { date: dService, lastKm: kmVal, targetKm: targetKm || (kmVal + 15000) }
+                    },
                     maintenance: []
                 });
                 appState.activeVehicleId = newId;
-                showToast('Yeni araç başarıyla eklendi!', 'success');
+                if (saveState()) {
+                    showToast('Yeni araç garajınıza eklendi!', 'success');
+                }
             }
 
-            saveState();
+            editingVehicleId = null;
             closeModal('vehicle-modal');
             renderAll();
         }
 
         function confirmDeleteVehicle() {
-            const id = document.getElementById('v-id').value;
-            showConfirm('Aracı Sil', 'Bu aracı ve tüm bakım geçmişini kalıcı olarak silmek istediğinize emin misiniz?', () => {
-                appState.vehicles = appState.vehicles.filter(v => v.id !== id);
-                appState.activeVehicleId = appState.vehicles[0].id;
+            if (!editingVehicleId) return;
+            confirmDeleteVehicleById(editingVehicleId);
+        }
+
+        function confirmDeleteVehicleById(id) {
+            const v = appState.vehicles.find(x => x.id === id);
+            if (!v) return;
+            showConfirm('Aracı Sil', `${v.plate} (${v.brand} ${v.model}) aracını ve tüm bakım geçmişini kalıcı olarak silmek istediğinize emin misiniz?`, () => {
+                appState.vehicles = appState.vehicles.filter(x => x.id !== id);
+                if (appState.activeVehicleId === id) {
+                    appState.activeVehicleId = appState.vehicles.length > 0 ? appState.vehicles[0].id : null;
+                }
                 saveState();
                 closeModal('vehicle-modal');
+                if (!document.getElementById('garage-modal').classList.contains('hidden')) {
+                    renderGarageModalGrid();
+                }
                 renderAll();
-                showToast('Araç silindi.', 'info');
+                showToast('Araç garajdan silindi.', 'info');
             });
         }
 
@@ -2136,7 +2501,7 @@
         }
 
         function getEditorCanvasDimensions(exportMode = false) {
-            const baseW = exportMode ? 960 : 520;
+            const baseW = exportMode ? 900 : 520;
             if (editorState.aspect === '4:3') return { w: baseW, h: Math.round(baseW * 3 / 4) };
             if (editorState.aspect === '1:1') return { w: exportMode ? 800 : 380, h: exportMode ? 800 : 380 };
             return { w: baseW, h: Math.round(baseW * 9 / 16) };
@@ -2193,14 +2558,17 @@
         function applyPhotoEditorChanges() {
             const outCanvas = document.createElement('canvas');
             drawEditorToCanvas(outCanvas, true);
-            const resultBase64 = outCanvas.toDataURL('image/jpeg', 0.85);
+            const resultBase64 = outCanvas.toDataURL('image/jpeg', 0.78);
 
             if (editorState.target === 'hero') {
                 const v = getActiveVehicle();
-                v.photo = resultBase64;
-                saveState();
-                renderAll();
-                showToast('Araç fotoğrafı güncellendi!', 'success');
+                if (v) {
+                    v.photo = resultBase64;
+                    if (saveState()) {
+                        renderAll();
+                        showToast('Araç fotoğrafı güncellendi!', 'success');
+                    }
+                }
             } else {
                 tempPhotoBase64 = resultBase64;
                 updatePhotoPreviewUI();
